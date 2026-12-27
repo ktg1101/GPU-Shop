@@ -1,0 +1,16 @@
+name: ci
+on:
+  push: { branches: [main] }
+  pull_request:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21', cache: maven }
+      - run: mvn -B verify
+      - name: Run migrations on an empty database
+        run: |
+          echo "MSSQL_SA_PASSWORD=Ci-$(openssl rand -hex 12)" > .env
+          docker compose run --rm migrate
