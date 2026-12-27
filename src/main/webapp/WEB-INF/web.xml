@@ -4,6 +4,8 @@
   <filter-mapping><filter-name>security</filter-name><url-pattern>/*</url-pattern></filter-mapping>
   <servlet><servlet-name>health</servlet-name><servlet-class>com.gpushop.common.web.HealthServlet</servlet-class></servlet>
   <servlet-mapping><servlet-name>health</servlet-name><url-pattern>/health</url-pattern></servlet-mapping>
+  <servlet><servlet-name>home</servlet-name><servlet-class>com.gpushop.catalog.HomeServlet</servlet-class></servlet>
+  <servlet-mapping><servlet-name>home</servlet-name><url-pattern></url-pattern></servlet-mapping>
   <session-config>
     <session-timeout>30</session-timeout>
     <cookie-config><http-only>true</http-only></cookie-config>
