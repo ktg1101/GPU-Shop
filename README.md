@@ -1,6 +1,6 @@
 # GPUShop
 
-Website bán GPU: Java 21, Jakarta Servlet/JSP, JDBC, SQL Server, Tomcat 11.
+Website bán GPU: Java 21, Jakarta Servlet/JSP, JDBC, PostgreSQL 17, Tomcat 11.
 Đây là **khung dự án**, chưa có chức năng mua hàng.
 
 ## Cấu trúc
@@ -17,7 +17,7 @@ docs/                             đánh giá và thiết kế
 
 ## Chạy trên máy
 
-1. `cp .env.example .env`, đặt mật khẩu SA đủ mạnh.
+1. `cp .env.example .env`, đặt `POSTGRES_PASSWORD`.
 2. `docker compose up --build`
 3. Mở http://localhost:8080/health
 
@@ -31,4 +31,4 @@ docs/                             đánh giá và thiết kế
 
 ## Chưa có
 
-DataSource/HikariCP, mssql-jdbc, JSTL, test tự động, các bảng GPU còn lại trong thiết kế (V2 trở đi).
+DataSource/HikariCP, PostgreSQL JDBC driver, JSTL, test tự động, các bảng GPU còn lại trong thiết kế (V2 trở đi).

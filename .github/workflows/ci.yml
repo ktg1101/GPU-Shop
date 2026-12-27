@@ -12,5 +12,5 @@ jobs:
       - run: mvn -B verify
       - name: Run migrations on an empty database
         run: |
-          echo "MSSQL_SA_PASSWORD=Ci-$(openssl rand -hex 12)" > .env
+          echo "POSTGRES_PASSWORD=Ci-$(openssl rand -hex 12)" > .env
           docker compose run --rm migrate

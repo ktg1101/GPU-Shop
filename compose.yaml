@@ -1,27 +1,23 @@
 services:
-  db:
-    image: mcr.microsoft.com/mssql/server:2022-latest
+  postgres:
+    image: postgres:17-alpine
     environment:
-      ACCEPT_EULA: "Y"
-      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?set in .env}
-    volumes: [dbdata:/var/opt/mssql]
+      POSTGRES_DB: gpushop
+      POSTGRES_USER: gpushop   # chỉ cho dev
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in .env}
+    volumes: [pgdata:/var/lib/postgresql/data]
     healthcheck:
-      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -Q 'SELECT 1'"]
-      interval: 10s
+      # -h 127.0.0.1: không tính máy chủ tạm chạy lúc khởi tạo lần đầu
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U gpushop -d gpushop"]
+      interval: 5s
       retries: 12
-  db-init:
-    image: mcr.microsoft.com/mssql/server:2022-latest
-    depends_on: { db: { condition: service_healthy } }
-    environment:
-      SQLCMDPASSWORD: ${MSSQL_SA_PASSWORD}
-    entrypoint: ["/opt/mssql-tools18/bin/sqlcmd", "-C", "-b", "-S", "db", "-U", "sa", "-Q", "IF DB_ID('gpushop') IS NULL CREATE DATABASE gpushop"]
   migrate:
     image: flyway/flyway:11
-    depends_on: { db-init: { condition: service_completed_successfully } }
+    depends_on: { postgres: { condition: service_healthy } }
     environment:
-      FLYWAY_URL: jdbc:sqlserver://db:1433;databaseName=gpushop;encrypt=true;trustServerCertificate=true
-      FLYWAY_USER: sa   # chỉ cho dev; môi trường thật dùng gpushop_migrator
-      FLYWAY_PASSWORD: ${MSSQL_SA_PASSWORD}
+      FLYWAY_URL: jdbc:postgresql://postgres:5432/gpushop
+      FLYWAY_USER: gpushop
+      FLYWAY_PASSWORD: ${POSTGRES_PASSWORD}
     volumes: ["./src/main/resources/db/migration:/flyway/sql:ro"]
     command: migrate
   app:
@@ -29,4 +25,4 @@ services:
     ports: ["8080:8080"]
     depends_on: { migrate: { condition: service_completed_successfully } }
 volumes:
-  dbdata:
+  pgdata:
