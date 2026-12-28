@@ -12,5 +12,20 @@ jobs:
       - run: mvn -B verify
       - name: Run migrations on an empty database
         run: |
-          echo "POSTGRES_PASSWORD=Ci-$(openssl rand -hex 12)" > .env
+          for v in POSTGRES_PASSWORD DB_MIGRATOR_PASSWORD DB_APP_PASSWORD; do
+            echo "$v=Ci-$(openssl rand -hex 12)" >> .env
+          done
           docker compose run --rm migrate
+      - name: Start the application and check readiness
+        run: |
+          docker compose up -d --build app
+          for i in $(seq 1 60); do
+            curl -fsS http://localhost:8080/ready && break
+            sleep 2
+          done
+          curl -fsS http://localhost:8080/ready
+          curl -fsS http://localhost:8080/ > /dev/null
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/khong-co)" = 404
+      - name: Logs on failure
+        if: failure()
+        run: docker compose logs

@@ -1,5 +1,7 @@
 # GPUShop — Đánh giá ClothesShop và thiết kế hệ thống
 
+> **Lưu ý:** viết khi dự án còn dùng SQL Server. Nay dùng PostgreSQL; schema hiện hành nằm ở `src/main/resources/db/migration`.
+
 Bản nháp ngày 27/12/2026 · Nguồn: github.com/huyhoang-doit/ClothesShop, commit a9fcc24
 
 **Phạm vi kiểm chứng:** đánh giá bằng cách đọc mã nguồn (phân tích tĩnh). Chưa biên dịch, chưa chạy ứng dụng, chưa kết nối SQL Server. “Lỗi xác nhận” nghĩa là lỗi thấy rõ từ luồng mã; “rủi ro” là điều cần kiểm thử thêm. Các phần giao diện (JSP) và một số servlet chỉ được rà theo điểm, không đọc toàn bộ.

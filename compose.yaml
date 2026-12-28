@@ -3,9 +3,13 @@ services:
     image: postgres:17-alpine
     environment:
       POSTGRES_DB: gpushop
-      POSTGRES_USER: gpushop   # chỉ cho dev
+      POSTGRES_USER: gpushop   # superuser, chỉ để khởi tạo và quản trị
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in .env}
-    volumes: [pgdata:/var/lib/postgresql/data]
+      DB_MIGRATOR_PASSWORD: ${DB_MIGRATOR_PASSWORD:?set in .env}
+      DB_APP_PASSWORD: ${DB_APP_PASSWORD:?set in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d:ro
     healthcheck:
       # -h 127.0.0.1: không tính máy chủ tạm chạy lúc khởi tạo lần đầu
       test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U gpushop -d gpushop"]
@@ -16,13 +20,22 @@ services:
     depends_on: { postgres: { condition: service_healthy } }
     environment:
       FLYWAY_URL: jdbc:postgresql://postgres:5432/gpushop
-      FLYWAY_USER: gpushop
-      FLYWAY_PASSWORD: ${POSTGRES_PASSWORD}
-    volumes: ["./src/main/resources/db/migration:/flyway/sql:ro"]
+      FLYWAY_USER: gpushop_migrator
+      FLYWAY_PASSWORD: ${DB_MIGRATOR_PASSWORD}
+      # db/seed là dữ liệu mẫu, bỏ khỏi danh sách này khi chạy thật
+      FLYWAY_LOCATIONS: filesystem:/flyway/sql,filesystem:/flyway/seed
+    volumes:
+      - ./src/main/resources/db/migration:/flyway/sql:ro
+      - ./db/seed:/flyway/seed:ro
     command: migrate
   app:
     build: .
     ports: ["8080:8080"]
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/gpushop
+      DB_USER: gpushop_app
+      DB_PASSWORD: ${DB_APP_PASSWORD}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
     depends_on: { migrate: { condition: service_completed_successfully } }
 volumes:
   pgdata:
