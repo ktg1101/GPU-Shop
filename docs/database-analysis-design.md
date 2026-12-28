@@ -1,5 +1,7 @@
 # GPU-Shop: phân tích và thiết kế database
 
+> **Lưu ý:** viết khi dự án còn dùng SQL Server. Nay dùng PostgreSQL; schema hiện hành nằm ở `src/main/resources/db/migration`.
+
 Ngày 27/12/2026 · Cơ sở: nhánh `main`, commit `76e4e8f` · SQL Server 2022
 
 **Kết luận:** `V1__baseline.sql` là nền tốt cho giữ hàng và đặt đơn, nhưng **chưa đủ để bán GPU**. Chưa lưu được hãng chip (NVIDIA, AMD), thông số card, thanh toán, serial hay lịch sử kho.

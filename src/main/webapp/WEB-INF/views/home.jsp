@@ -12,20 +12,7 @@
   <link rel="stylesheet" href="<c:url value='/assets/css/home.css'/>">
 </head>
 <body>
-<header class="topbar">
-  <div class="wrap">
-    <a class="logo" href="${home}">GPU<span>Shop</span></a>
-    <form class="search" action="${home}#san-pham" method="get" role="search">
-      <input type="search" name="q" maxlength="100" value="<c:out value='${param.q}'/>"
-             placeholder="Tìm card: 5070, 9070 XT…" aria-label="Tìm sản phẩm">
-      <button type="submit">Tìm</button>
-    </form>
-    <nav aria-label="Tài khoản">
-      <span class="soon" title="Sắp có">Đăng nhập</span>
-      <span class="soon" title="Sắp có">Giỏ hàng</span>
-    </nav>
-  </div>
-</header>
+<%@ include file="header.jspf" %>
 
 <main>
   <section class="hero">
@@ -65,7 +52,7 @@
             <li class="card ${p.brand == 'AMD' ? 'amd' : 'nvidia'}">
               <div class="thumb"><div class="gpu small" aria-hidden="true"><i></i><i></i></div></div>
               <span class="tag"><c:out value="${p.brand}"/></span>
-              <h3><c:out value="${p.name}"/></h3>
+              <h3><a href="<c:url value='/products/${p.sku}'/>"><c:out value="${p.name}"/></a></h3>
               <dl>
                 <div><dt>VRAM</dt><dd>${p.vramGb} GB <c:out value="${p.memoryType}"/></dd></div>
                 <div><dt>Công suất</dt><dd>${p.powerWatt} W</dd></div>

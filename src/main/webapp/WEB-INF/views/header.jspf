@@ -1,0 +1,15 @@
+<%@ page pageEncoding="UTF-8" %>
+<header class="topbar">
+  <div class="wrap">
+    <a class="logo" href="${home}">GPU<span>Shop</span></a>
+    <form class="search" action="${home}#san-pham" method="get" role="search">
+      <input type="search" name="q" maxlength="100" value="<c:out value='${param.q}'/>"
+             placeholder="Tìm card: 5070, 9070 XT…" aria-label="Tìm sản phẩm">
+      <button type="submit">Tìm</button>
+    </form>
+    <nav aria-label="Tài khoản">
+      <span class="soon" title="Sắp có">Đăng nhập</span>
+      <span class="soon" title="Sắp có">Giỏ hàng</span>
+    </nav>
+  </div>
+</header>

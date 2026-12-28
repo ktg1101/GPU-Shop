@@ -13,7 +13,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Base64;
 
 /**
- * UTF-8, CSRF và phân quyền theo tiền tố URL.
+ * UTF-8, header bảo mật, CSRF và phân quyền theo tiền tố URL.
  * Khi đăng nhập, module identity phải gọi changeSessionId() và đặt "userId", "role".
  */
 public final class SecurityFilter extends HttpFilter {
@@ -25,9 +25,13 @@ public final class SecurityFilter extends HttpFilter {
         request.setCharacterEncoding("UTF-8");
         response.setHeader("X-Content-Type-Options", "nosniff");
         response.setHeader("X-Frame-Options", "DENY");
+        response.setHeader("Referrer-Policy", "same-origin");
+        response.setHeader("Content-Security-Policy", "default-src 'self'; img-src 'self' https:; "
+                + "form-action 'self'; frame-ancestors 'none'; base-uri 'self'");
 
         String path = request.getServletPath() + (request.getPathInfo() == null ? "" : request.getPathInfo());
-        if (path.equals("/health")) {
+        // Kiểm tra sức khoẻ và file tĩnh không cần session
+        if (path.equals("/health") || path.equals("/ready") || under(path, "/assets")) {
             chain.doFilter(request, response);
             return;
         }
