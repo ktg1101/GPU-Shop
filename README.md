@@ -6,19 +6,25 @@
 
 ```
 src/main/java/com/gpushop/
-  common/db      transaction
-  common/web     filter bảo mật, health
+  common/config  cấu hình từ biến môi trường
+  common/db      connection pool, transaction
+  common/web     filter, health, ready, trang lỗi
   catalog identity cart order inventory payment warranty admin
 src/main/resources/db/migration   migration Flyway
 src/main/webapp/WEB-INF           web.xml, views/ (JSP)
+db/init, db/seed                  tài khoản database, dữ liệu mẫu dev
 docs/                             đánh giá và thiết kế
 ```
 
 ## Chạy trên máy
 
-1. `cp .env.example .env`, đặt `POSTGRES_PASSWORD`.
+1. `cp .env.example .env`, đặt `POSTGRES_PASSWORD`, `DB_MIGRATOR_PASSWORD`, `DB_APP_PASSWORD`.
 2. `docker compose up --build`
-3. Mở http://localhost:8080/ (trang chủ) hoặc http://localhost:8080/health
+3. Mở http://localhost:8080/ (trang chủ); `/health` kiểm tra ứng dụng, `/ready` kiểm tra cả database.
+
+Nếu đã có volume database từ trước, chạy `docker compose down -v` (xoá dữ liệu dev) để tạo lại hai tài khoản.
+
+Test: `mvn verify` (cần Docker cho integration test, hoặc đặt `TEST_DB_URL`).
 
 ## Quy tắc
 
