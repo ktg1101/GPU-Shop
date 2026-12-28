@@ -1,5 +1,8 @@
 package com.gpushop.common.web;
 
+import com.gpushop.catalog.ProductDetailService;
+import com.gpushop.catalog.ProductRepository;
+import com.gpushop.catalog.ProductServlet;
 import com.gpushop.common.config.AppConfig;
 import com.gpushop.common.db.DataSources;
 import com.gpushop.common.db.TransactionManager;
@@ -22,7 +25,10 @@ public final class AppContextListener implements ServletContextListener {
         context.getSessionCookieConfig().setSecure(config.cookieSecure());
         dataSource = DataSources.create(config);
         context.setAttribute(DATA_SOURCE, dataSource);
-        context.setAttribute(TRANSACTIONS, new TransactionManager(dataSource));
+        TransactionManager transactions = new TransactionManager(dataSource);
+        context.setAttribute(TRANSACTIONS, transactions);
+        context.setAttribute(ProductServlet.SERVICE,
+                new ProductDetailService(transactions, new ProductRepository()));
     }
 
     @Override
