@@ -30,8 +30,11 @@ public final class SecurityFilter extends HttpFilter {
                 + "form-action 'self'; frame-ancestors 'none'; base-uri 'self'");
 
         String path = request.getServletPath() + (request.getPathInfo() == null ? "" : request.getPathInfo());
-        // Kiểm tra sức khoẻ và file tĩnh không cần session
+        // File tĩnh: không tạo session; bắt trình duyệt kiểm tra lại (ETag) để không dùng CSS cũ
         if (path.equals("/health") || path.equals("/ready") || under(path, "/assets")) {
+            if (under(path, "/assets")) {
+                response.setHeader("Cache-Control", "no-cache");
+            }
             chain.doFilter(request, response);
             return;
         }

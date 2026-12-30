@@ -10,7 +10,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><c:out value="${s.name()}"/> – GPUShop</title>
-  <link rel="stylesheet" href="<c:url value='/assets/css/home.css'/>">
+  <link rel="stylesheet" href="<c:url value='/assets/css/home.css?v=2'/>">
 </head>
 <body>
 <%@ include file="header.jspf" %>
@@ -36,7 +36,14 @@
         </c:when>
         <c:otherwise><p class="stock out">Tạm hết hàng</p></c:otherwise>
       </c:choose>
-      <button type="button" class="buy" disabled>Thêm vào giỏ (sắp có)</button>
+      <c:choose>
+        <c:when test="${product.available() > 0}">
+          <a class="buy" href="<c:url value='/cart'/>">Thêm vào giỏ</a>
+        </c:when>
+        <c:otherwise>
+          <button type="button" class="buy" disabled>Tạm hết hàng</button>
+        </c:otherwise>
+      </c:choose>
       <ul class="perks">
         <li>Bảo hành ${product.warrantyMonths()} tháng</li>
         <li>Thanh toán khi nhận hàng (COD) – sắp có</li>

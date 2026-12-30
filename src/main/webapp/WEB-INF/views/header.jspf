@@ -9,7 +9,7 @@
     </form>
     <nav aria-label="Tài khoản">
       <span class="soon" title="Sắp có">Đăng nhập</span>
-      <span class="soon" title="Sắp có">Giỏ hàng</span>
+      <a href="<c:url value='/cart'/>">Giỏ hàng</a>
     </nav>
   </div>
 </header>
