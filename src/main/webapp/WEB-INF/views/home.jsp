@@ -9,7 +9,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GPUShop – Card đồ hoạ NVIDIA và AMD</title>
-  <link rel="stylesheet" href="<c:url value='/assets/css/home.css?v=2'/>">
+  <link rel="stylesheet" href="<c:url value='/assets/css/home.css?v=3'/>">
 </head>
 <body>
 <%@ include file="header.jspf" %>

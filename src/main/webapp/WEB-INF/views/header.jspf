@@ -8,7 +8,8 @@
       <button type="submit">Tìm</button>
     </form>
     <nav aria-label="Tài khoản">
-      <span class="soon" title="Sắp có">Đăng nhập</span>
+      <a href="<c:url value='/login'/>">Đăng nhập</a>
+      <a href="<c:url value='/register'/>">Đăng ký</a>
       <a href="<c:url value='/cart'/>">Giỏ hàng</a>
     </nav>
   </div>
