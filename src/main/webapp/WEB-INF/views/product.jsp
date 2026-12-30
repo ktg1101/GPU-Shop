@@ -10,7 +10,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><c:out value="${s.name()}"/> – GPUShop</title>
-  <link rel="stylesheet" href="<c:url value='/assets/css/home.css?v=2'/>">
+  <link rel="stylesheet" href="<c:url value='/assets/css/home.css?v=3'/>">
 </head>
 <body>
 <%@ include file="header.jspf" %>
