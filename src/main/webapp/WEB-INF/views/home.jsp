@@ -9,7 +9,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GPUShop – Card đồ hoạ NVIDIA và AMD</title>
-  <link rel="stylesheet" href="<c:url value='/assets/css/home.css'/>">
+  <link rel="stylesheet" href="<c:url value='/assets/css/home.css?v=2'/>">
 </head>
 <body>
 <%@ include file="header.jspf" %>
@@ -58,7 +58,7 @@
                 <div><dt>Công suất</dt><dd>${p.powerWatt} W</dd></div>
               </dl>
               <p class="price"><fmt:formatNumber value="${p.price}" maxFractionDigits="0"/> ₫</p>
-              <button type="button" disabled>Thêm vào giỏ (sắp có)</button>
+              <a class="add" href="<c:url value='/cart'/>">Thêm vào giỏ</a>
             </li>
           </c:forEach>
         </ul>
