@@ -34,7 +34,8 @@ Test: `mvn verify` (cần Docker cho integration test, hoặc đặt `TEST_DB_UR
 ## Database
 
 - Chỉ MỘT stack được chạy `migrate` vào database `gpushop` dùng chung. Migration chạy bằng `gpushop_migrator`, ứng dụng kết nối bằng `gpushop_app`; `gpushop_reader` là tài khoản chỉ đọc tuỳ chọn.
-- `payments` là sổ ghi nhận tiền: `orders.status = 'PAID'` chỉ khi có bản ghi `payments` trạng thái `SUCCESS`; với COD, ghi `payments.status = 'SUCCESS'` khi đơn `COMPLETED`. Ứng dụng không xoá cứng — xoá mềm bằng cột `active`.
+- `payments` là sổ ghi nhận tiền: `orders.status = 'PAID'` chỉ khi có bản ghi `payments` trạng thái `SUCCESS`; với COD, ghi `payments.status = 'SUCCESS'` khi đơn `COMPLETED`. Ứng dụng không xoá cứng — xoá mềm bằng cột `active`; chỉ được cập nhật `payments.status` và `provider_txn_id`.
+- `V6__align_v5_with_design` bỏ `serial_units` do bản nháp V5 tạo: thiết kế chốt hoãn serial/bảo hành sang giai đoạn 3 nên bảng chưa dùng được xoá; migration giai đoạn 3 sẽ tạo lại.
 - `login_attempts`: database chỉ cho ứng dụng `INSERT`; job phía ứng dụng dọn các bản ghi quá 30 ngày.
 - `db/init/01-roles.sh` chỉ chạy trên volume trống. Với volume đã có, tạo tài khoản đọc bằng một lệnh (thay mật khẩu trước khi chạy):
 
