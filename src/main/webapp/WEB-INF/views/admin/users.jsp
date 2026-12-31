@@ -7,7 +7,7 @@
       <h1 class="page-title">Tài khoản</h1>
     </div>
 
-    <p class="note">Dữ liệu mẫu để thiết kế giao diện; thao tác khóa/mở khóa sẽ hoạt động khi nối xong phần nghiệp vụ.</p>
+    <p class="note">Dữ liệu mẫu; khóa/mở khóa sẽ hoạt động khi nối xong phần nghiệp vụ.</p>
     <%@ include file="notices.jspf" %>
 
     <c:choose>
@@ -24,7 +24,7 @@
                 <th>Vai trò</th>
                 <th>Ngày tạo</th>
                 <th>Trạng thái</th>
-                <th>Thao tác</th>
+                <th class="actions">Thao tác</th>
               </tr>
             </thead>
             <tbody>
@@ -32,10 +32,10 @@
                 <tr>
                   <td data-label="Tên đăng nhập"><c:out value="${user.username()}"/></td>
                   <td data-label="Email"><c:out value="${user.email()}"/></td>
-                  <td data-label="Vai trò"><c:out value="${user.role()}"/></td>
+                  <td data-label="Vai trò"><c:out value="${user.roleLabel()}"/></td>
                   <td data-label="Ngày tạo" class="nowrap"><c:out value="${user.createdText()}"/></td>
                   <td data-label="Trạng thái"><span class="badge badge-${user.statusTone()}"><c:out value="${user.statusLabel()}"/></span></td>
-                  <td data-label="Thao tác">
+                  <td data-label="Thao tác" class="actions">
                     <div class="row-actions">
                       <c:choose>
                         <c:when test="${user.self()}">

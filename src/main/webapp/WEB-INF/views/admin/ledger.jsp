@@ -12,7 +12,7 @@
       <a href="<c:url value='/admin/inventory/ledger'/>" aria-current="page">Sổ kho</a>
     </nav>
 
-    <p class="note">Dữ liệu mẫu để thiết kế giao diện; sổ kho chỉ đọc và sẽ nối với nghiệp vụ sau.</p>
+    <p class="note">Dữ liệu mẫu; sổ kho chỉ đọc và sẽ nối với nghiệp vụ sau.</p>
     <%@ include file="notices.jspf" %>
 
     <c:choose>

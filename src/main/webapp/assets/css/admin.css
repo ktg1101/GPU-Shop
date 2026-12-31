@@ -84,7 +84,6 @@ a {
 
 .admin-nav a[aria-current="page"] {
   background: var(--bg);
-  border-color: var(--line);
   font-weight: 700;
 }
 
@@ -107,6 +106,7 @@ a {
 .page-title { font-size: 28px; font-weight: 700; line-height: 1.25; }
 .page-meta { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
 .page-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.order-actions { margin-bottom: 16px; }
 
 .note { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
 .meta { color: var(--muted); font-size: 14px; }
@@ -219,6 +219,8 @@ a {
 }
 
 .row-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.table .actions { text-align: right; }
+.table td.actions .row-actions { justify-content: flex-end; }
 
 /* Nhãn trạng thái: chữ + viền màu */
 .badge {
@@ -541,7 +543,7 @@ a {
     text-align: left;
   }
 
-  .table .num { white-space: normal; }
+  .table .num { white-space: nowrap; }
   .table td a {
     display: inline-flex;
     align-items: center;
