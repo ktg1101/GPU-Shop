@@ -1,6 +1,8 @@
 services:
   postgres:
     image: postgres:17-alpine
+    # Chỉ mở cho máy này (DBeaver/psql); 5432 trên host đã có PostgreSQL khác dùng
+    ports: ["127.0.0.1:5555:5432"]
     environment:
       POSTGRES_DB: gpushop
       POSTGRES_USER: gpushop   # superuser, chỉ để khởi tạo và quản trị
