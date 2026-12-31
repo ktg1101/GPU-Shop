@@ -7,7 +7,7 @@
       <h1 class="page-title"><c:out value="${pageTitle}"/></h1>
     </div>
 
-    <p class="note">Dữ liệu mẫu để thiết kế giao diện; chức năng lưu sản phẩm sẽ hoạt động khi nối xong phần nghiệp vụ.</p>
+    <p class="note">Dữ liệu mẫu; lưu sản phẩm sẽ hoạt động khi nối xong phần nghiệp vụ.</p>
     <%@ include file="notices.jspf" %>
 
     <form action="<c:url value='${formAction}'/>" method="post" class="form-card" novalidate>
@@ -20,12 +20,12 @@
                  value="<c:out value='${form.sku()}'/>">
         </div>
         <div class="field">
-          <label for="name">Tên</label>
+          <label for="name">Tên sản phẩm</label>
           <input id="name" name="name" type="text" value="<c:out value='${form.name()}'/>">
         </div>
 
         <div class="field">
-          <label for="price">Giá</label>
+          <label for="price">Giá (₫)</label>
           <input id="price" name="price" type="number" min="1" step="1" inputmode="numeric"
                  value="<c:out value='${form.price()}'/>" aria-invalid="${not empty errors['price']}" aria-describedby="price-error">
           <p class="field-error" id="price-error"><c:out value="${errors['price']}"/></p>

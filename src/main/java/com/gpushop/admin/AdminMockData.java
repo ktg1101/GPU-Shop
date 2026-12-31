@@ -40,6 +40,10 @@ public final class AdminMockData {
             return format(createdAt);
         }
 
+        public String paymentLabel() {
+            return "COD".equals(paymentMethod) ? "Khi nhận hàng (COD)" : paymentMethod;
+        }
+
         public String statusLabel() {
             return AdminMockData.statusLabel(status);
         }
@@ -123,6 +127,14 @@ public final class AdminMockData {
                    boolean self) {
         public String createdText() {
             return format(createdAt);
+        }
+
+        public String roleLabel() {
+            return switch (role) {
+                case "ADMIN" -> "Quản trị viên";
+                case "CUSTOMER" -> "Khách hàng";
+                default -> role;
+            };
         }
 
         public String statusLabel() {

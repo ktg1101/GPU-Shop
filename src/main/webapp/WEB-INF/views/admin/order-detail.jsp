@@ -10,8 +10,28 @@
       </div>
     </div>
 
-    <p class="note">Dữ liệu mẫu để thiết kế giao diện; thao tác quản trị sẽ hoạt động khi nối xong phần nghiệp vụ.</p>
+    <p class="note">Dữ liệu mẫu; thao tác sẽ hoạt động khi nối xong phần nghiệp vụ.</p>
     <%@ include file="notices.jspf" %>
+
+    <c:if test="${order.canPack() or order.canShip() or order.canComplete() or order.canCancel() or order.canReturn()}">
+      <div class="page-actions order-actions" role="group" aria-label="Thao tác đơn">
+        <c:if test="${order.canPack()}">
+          <a class="btn" href="<c:url value='/admin/orders/${order.id()}/pack'/>">Đóng gói</a>
+        </c:if>
+        <c:if test="${order.canShip()}">
+          <a class="btn" href="<c:url value='/admin/orders/${order.id()}/ship'/>">Giao hàng</a>
+        </c:if>
+        <c:if test="${order.canComplete()}">
+          <a class="btn" href="<c:url value='/admin/orders/${order.id()}/complete'/>">Hoàn tất</a>
+        </c:if>
+        <c:if test="${order.canCancel()}">
+          <a class="btn btn-danger" href="<c:url value='/admin/orders/${order.id()}/cancel'/>">Hủy</a>
+        </c:if>
+        <c:if test="${order.canReturn()}">
+          <a class="btn btn-danger" href="<c:url value='/admin/orders/${order.id()}/return'/>">Hoàn hàng</a>
+        </c:if>
+      </div>
+    </c:if>
 
     <section class="card" aria-labelledby="info-title">
       <h2 class="card-title" id="info-title">Thông tin giao hàng</h2>
@@ -19,7 +39,7 @@
         <div class="detail-item"><span class="label">Người nhận</span><span class="value"><c:out value="${order.recipientName()}"/></span></div>
         <div class="detail-item"><span class="label">Số điện thoại</span><span class="value"><c:out value="${order.recipientPhone()}"/></span></div>
         <div class="detail-item"><span class="label">Địa chỉ</span><span class="value"><c:out value="${order.shippingAddress()}"/></span></div>
-        <div class="detail-item"><span class="label">Thanh toán</span><span class="value"><c:out value="${order.paymentMethod()}"/></span></div>
+        <div class="detail-item"><span class="label">Thanh toán</span><span class="value"><c:out value="${order.paymentLabel()}"/></span></div>
         <div class="detail-item"><span class="label">Trạng thái</span><span class="value"><span class="badge badge-${order.statusTone()}"><c:out value="${order.statusLabel()}"/></span></span></div>
         <div class="detail-item"><span class="label">Ngày đặt</span><span class="value"><c:out value="${order.createdAtText()}"/></span></div>
       </div>
@@ -65,27 +85,5 @@
         </c:forEach>
       </ol>
     </section>
-
-    <c:if test="${order.canPack() or order.canShip() or order.canComplete() or order.canCancel() or order.canReturn()}">
-      <section class="section" aria-label="Thao tác đơn">
-        <div class="page-actions">
-          <c:if test="${order.canPack()}">
-            <a class="btn" href="<c:url value='/admin/orders/${order.id()}/pack'/>">Đóng gói</a>
-          </c:if>
-          <c:if test="${order.canShip()}">
-            <a class="btn" href="<c:url value='/admin/orders/${order.id()}/ship'/>">Giao hàng</a>
-          </c:if>
-          <c:if test="${order.canComplete()}">
-            <a class="btn" href="<c:url value='/admin/orders/${order.id()}/complete'/>">Hoàn tất</a>
-          </c:if>
-          <c:if test="${order.canCancel()}">
-            <a class="btn btn-danger" href="<c:url value='/admin/orders/${order.id()}/cancel'/>">Hủy</a>
-          </c:if>
-          <c:if test="${order.canReturn()}">
-            <a class="btn btn-danger" href="<c:url value='/admin/orders/${order.id()}/return'/>">Hoàn hàng</a>
-          </c:if>
-        </div>
-      </section>
-    </c:if>
 
 <%@ include file="foot.jspf" %>

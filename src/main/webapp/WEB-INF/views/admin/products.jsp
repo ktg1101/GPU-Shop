@@ -10,7 +10,7 @@
       </div>
     </div>
 
-    <p class="note">Dữ liệu mẫu để thiết kế giao diện; thao tác quản trị sẽ hoạt động khi nối xong phần nghiệp vụ.</p>
+    <p class="note">Dữ liệu mẫu; thao tác sẽ hoạt động khi nối xong phần nghiệp vụ.</p>
     <%@ include file="notices.jspf" %>
 
     <c:choose>
@@ -26,7 +26,7 @@
                 <th>Tên</th>
                 <th class="num">Giá</th>
                 <th>Trạng thái</th>
-                <th>Thao tác</th>
+                <th class="actions">Thao tác</th>
               </tr>
             </thead>
             <tbody>
@@ -36,7 +36,7 @@
                   <td data-label="Tên"><span class="brand-name ${product.markClass()}"><c:out value="${product.name()}"/></span></td>
                   <td data-label="Giá" class="num"><fmt:formatNumber value="${product.price()}" maxFractionDigits="0"/> ₫</td>
                   <td data-label="Trạng thái"><span class="badge badge-${product.statusTone()}"><c:out value="${product.statusLabel()}"/></span></td>
-                  <td data-label="Thao tác">
+                  <td data-label="Thao tác" class="actions">
                     <div class="row-actions">
                       <a class="link-action" href="<c:url value='/admin/products/${product.sku()}/edit'/>">Sửa</a>
                       <c:if test="${product.active()}">
