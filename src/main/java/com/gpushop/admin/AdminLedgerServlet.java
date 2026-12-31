@@ -16,8 +16,9 @@ public final class AdminLedgerServlet extends HttpServlet {
                 ? List.of()
                 : AdminMockData.MOVEMENTS;
         request.setAttribute("movements", movements);
-        request.setAttribute("pageTitle", "Sổ kho");
-        request.setAttribute("activeNav", "inventory");
+        AdminSupport.chrome(request, "inventory");
+        AdminSupport.pageHead(request, "GPUSHOP / KHO", "Sổ kho",
+                "Lịch sử nhập, bán, hoàn, điều chỉnh · Cập nhật " + AdminMockData.clock());
         AdminSupport.notice(request, "Đã tải lại sổ kho.", "Không thể tải sổ kho. Vui lòng thử lại.",
                 "Dữ liệu vừa được thay đổi. Hãy tải lại trang.");
         request.getRequestDispatcher("/WEB-INF/views/admin/ledger.jsp").forward(request, response);

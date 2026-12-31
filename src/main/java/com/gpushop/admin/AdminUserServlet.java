@@ -45,24 +45,27 @@ public final class AdminUserServlet extends HttpServlet {
         }
 
         String target = "Tài khoản " + user.username() + " (" + user.email() + ").";
-        request.setAttribute("activeNav", "users");
+        AdminSupport.chrome(request, "users");
         request.setAttribute("confirmTarget", target);
         request.setAttribute("confirmAction", AdminSupport.currentPath(request));
         request.setAttribute("confirmBack", "/admin/users");
         if (locking && user.self()) {
-            request.setAttribute("pageTitle", "Khóa tài khoản");
+            AdminSupport.pageHead(request, "GPUSHOP / TÀI KHOẢN", "Khóa tài khoản",
+                    "Kiểm tra kỹ trước khi thực hiện.");
             request.setAttribute("confirmConsequence", "Tài khoản của chính bạn không thể bị khóa.");
             request.setAttribute("confirmBlocked", "Không thể tự khóa tài khoản của chính mình.");
             request.getRequestDispatcher("/WEB-INF/views/admin/confirm.jsp").forward(request, response);
             return;
         }
         if (locking) {
-            request.setAttribute("pageTitle", "Khóa tài khoản");
+            AdminSupport.pageHead(request, "GPUSHOP / TÀI KHOẢN", "Khóa tài khoản",
+                    "Kiểm tra kỹ trước khi thực hiện.");
             request.setAttribute("confirmConsequence", "Tài khoản sẽ bị khóa và không thể đăng nhập.");
             request.setAttribute("confirmButton", "Khóa tài khoản (sắp có)");
             request.setAttribute("confirmButtonClass", "btn btn-danger");
         } else {
-            request.setAttribute("pageTitle", "Mở khóa tài khoản");
+            AdminSupport.pageHead(request, "GPUSHOP / TÀI KHOẢN", "Mở khóa tài khoản",
+                    "Kiểm tra kỹ trước khi thực hiện.");
             request.setAttribute("confirmConsequence", "Tài khoản sẽ được mở khóa và có thể đăng nhập lại.");
             request.setAttribute("confirmButton", "Mở khóa (sắp có)");
             request.setAttribute("confirmButtonClass", "btn");

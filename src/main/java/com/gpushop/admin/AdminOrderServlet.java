@@ -36,8 +36,9 @@ public final class AdminOrderServlet extends HttpServlet {
 
         if (parts.length == 1) {
             request.setAttribute("order", order);
-            request.setAttribute("pageTitle", "Đơn #" + order.id());
-            request.setAttribute("activeNav", "orders");
+            AdminSupport.chrome(request, "orders");
+            AdminSupport.pageHead(request, "GPUSHOP / ĐƠN HÀNG", "Đơn #" + order.id(),
+                    "Đặt lúc " + order.createdAtText() + " · Cập nhật " + AdminMockData.clock());
             AdminSupport.notice(request, "Đã tải lại đơn hàng.", "Không thể tải đơn hàng. Vui lòng thử lại.",
                     "Đơn vừa được thay đổi. Hãy tải lại trang.");
             request.getRequestDispatcher("/WEB-INF/views/admin/order-detail.jsp").forward(request, response);
@@ -99,8 +100,8 @@ public final class AdminOrderServlet extends HttpServlet {
                 danger = true;
             }
         }
-        request.setAttribute("pageTitle", title);
-        request.setAttribute("activeNav", "orders");
+        AdminSupport.chrome(request, "orders");
+        AdminSupport.pageHead(request, "GPUSHOP / XÁC NHẬN", title, "Kiểm tra kỹ trước khi thực hiện.");
         request.setAttribute("confirmTarget", target);
         request.setAttribute("confirmConsequence", consequence);
         request.setAttribute("confirmButton", button + " (sắp có)");

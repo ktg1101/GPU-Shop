@@ -16,8 +16,9 @@ public final class AdminProductsServlet extends HttpServlet {
                 ? List.of()
                 : AdminMockData.PRODUCTS;
         request.setAttribute("products", products);
-        request.setAttribute("pageTitle", "Sản phẩm");
-        request.setAttribute("activeNav", "products");
+        AdminSupport.chrome(request, "products");
+        AdminSupport.pageHead(request, "GPUSHOP / SẢN PHẨM", "Sản phẩm",
+                products.size() + " sản phẩm · Cập nhật " + AdminMockData.clock());
         AdminSupport.notice(request, "Đã tải lại sản phẩm.", "Không thể tải sản phẩm. Vui lòng thử lại.",
                 "Dữ liệu vừa được thay đổi. Hãy tải lại trang.");
         request.getRequestDispatcher("/WEB-INF/views/admin/products.jsp").forward(request, response);

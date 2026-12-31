@@ -3,12 +3,17 @@
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 <%@ include file="head.jspf" %>
 
-    <div class="page-head">
-      <h1 class="page-title"><c:out value="${pageTitle}"/></h1>
-    </div>
+    <header class="page-top">
+      <div class="page-heading">
+        <p class="eyebrow"><c:out value="${pageEyebrow}"/></p>
+        <h1><c:out value="${pageTitle}"/></h1>
+        <p class="page-sub"><c:out value="${pageSubtitle}"/></p>
+      </div>
+    </header>
+
+    <%@ include file="notices.jspf" %>
 
     <p class="note">Dữ liệu mẫu; thao tác sẽ hoạt động khi nối xong phần nghiệp vụ.</p>
-    <%@ include file="notices.jspf" %>
 
     <section class="confirm-card">
       <p class="confirm-target"><c:out value="${confirmTarget}"/></p>

@@ -77,7 +77,10 @@ public final class AdminProductServlet extends HttpServlet {
         request.setAttribute("isEdit", product != null);
         request.setAttribute("formAction", AdminSupport.currentPath(request));
         request.setAttribute("backUrl", "/admin/products");
-        request.setAttribute("pageTitle", product == null ? "Thêm sản phẩm" : "Sửa sản phẩm");
+        AdminSupport.chrome(request, "products");
+        AdminSupport.pageHead(request, "GPUSHOP / SẢN PHẨM",
+                product == null ? "Thêm sản phẩm" : "Sửa sản phẩm",
+                product == null ? "Nhập thông tin card đồ họa mới" : "Cập nhật thông tin card đồ họa");
         AdminSupport.notice(request, "Đã lưu sản phẩm.", "Không thể lưu sản phẩm. Vui lòng kiểm tra lại.",
                 "Dữ liệu vừa được thay đổi. Hãy tải lại trang.");
         request.getRequestDispatcher("/WEB-INF/views/admin/product-form.jsp").forward(request, response);
@@ -89,7 +92,6 @@ public final class AdminProductServlet extends HttpServlet {
             response.sendError(HttpServletResponse.SC_BAD_REQUEST);
             return;
         }
-        request.setAttribute("pageTitle", "Ngừng bán sản phẩm");
         request.setAttribute("confirmTarget", "Sản phẩm " + product.sku() + " – " + product.name() + ".");
         request.setAttribute("confirmConsequence",
                 "Sản phẩm sẽ ngừng bán và không còn hiển thị trên cửa hàng.");
@@ -97,6 +99,9 @@ public final class AdminProductServlet extends HttpServlet {
         request.setAttribute("confirmButtonClass", "btn btn-danger");
         request.setAttribute("confirmAction", AdminSupport.currentPath(request));
         request.setAttribute("confirmBack", "/admin/products");
+        AdminSupport.chrome(request, "products");
+        AdminSupport.pageHead(request, "GPUSHOP / XÁC NHẬN", "Ngừng bán sản phẩm",
+                "Kiểm tra kỹ trước khi thực hiện.");
         request.getRequestDispatcher("/WEB-INF/views/admin/confirm.jsp").forward(request, response);
     }
 

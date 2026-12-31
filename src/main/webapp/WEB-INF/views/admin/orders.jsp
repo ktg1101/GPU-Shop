@@ -3,12 +3,17 @@
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 <%@ include file="head.jspf" %>
 
-    <div class="page-head">
-      <h1 class="page-title">Đơn hàng</h1>
-    </div>
+    <header class="page-top">
+      <div class="page-heading">
+        <p class="eyebrow"><c:out value="${pageEyebrow}"/></p>
+        <h1><c:out value="${pageTitle}"/></h1>
+        <p class="page-sub"><c:out value="${pageSubtitle}"/></p>
+      </div>
+    </header>
+
+    <%@ include file="notices.jspf" %>
 
     <p class="note">Dữ liệu mẫu; thao tác sẽ hoạt động khi nối xong phần nghiệp vụ.</p>
-    <%@ include file="notices.jspf" %>
 
     <c:url var="allUrl" value="/admin/orders"/>
     <c:url var="confirmedUrl" value="/admin/orders"><c:param name="status" value="CONFIRMED"/></c:url>
@@ -28,37 +33,39 @@
       <a href="${returnedUrl}" aria-current="${activeStatus == 'RETURNED' ? 'page' : 'false'}">Đã hoàn hàng</a>
     </nav>
 
-    <c:choose>
-      <c:when test="${empty orders}">
-        <p class="empty">Không có đơn hàng.</p>
-      </c:when>
-      <c:otherwise>
-        <div class="table-wrap">
-          <table class="table">
-            <thead>
-              <tr>
-                <th>Mã</th>
-                <th>Khách</th>
-                <th class="num">Tổng</th>
-                <th>Ngày đặt</th>
-                <th>Trạng thái</th>
-              </tr>
-            </thead>
-            <tbody>
-              <c:forEach var="order" items="${orders}">
+    <section class="card">
+      <c:choose>
+        <c:when test="${empty orders}">
+          <p class="empty">Không có đơn hàng.</p>
+        </c:when>
+        <c:otherwise>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
                 <tr>
-                  <td data-label="Mã" class="order-code"><a href="<c:url value='/admin/orders/${order.id()}'/>">#<c:out value="${order.id()}"/></a></td>
-                  <td data-label="Khách"><c:out value="${order.customer()}"/></td>
-                  <td data-label="Tổng" class="num"><fmt:formatNumber value="${order.total()}" maxFractionDigits="0"/> ₫</td>
-                  <td data-label="Ngày đặt" class="nowrap"><c:out value="${order.createdAtText()}"/></td>
-                  <td data-label="Trạng thái"><span class="badge badge-${order.statusTone()}"><c:out value="${order.statusLabel()}"/></span></td>
+                  <th>Mã</th>
+                  <th>Khách</th>
+                  <th class="num">Tổng</th>
+                  <th>Ngày đặt</th>
+                  <th>Trạng thái</th>
                 </tr>
-              </c:forEach>
-            </tbody>
-          </table>
-        </div>
-      </c:otherwise>
-    </c:choose>
+              </thead>
+              <tbody>
+                <c:forEach var="order" items="${orders}">
+                  <tr>
+                    <td data-label="Mã" class="order-code"><a href="<c:url value='/admin/orders/${order.id()}'/>">#<c:out value="${order.id()}"/></a></td>
+                    <td data-label="Khách"><c:out value="${order.customer()}"/></td>
+                    <td data-label="Tổng" class="num"><fmt:formatNumber value="${order.total()}" maxFractionDigits="0"/> ₫</td>
+                    <td data-label="Ngày đặt" class="nowrap"><c:out value="${order.createdAtText()}"/></td>
+                    <td data-label="Trạng thái"><span class="badge badge-${order.statusTone()}"><c:out value="${order.statusLabel()}"/></span></td>
+                  </tr>
+                </c:forEach>
+              </tbody>
+            </table>
+          </div>
+        </c:otherwise>
+      </c:choose>
+    </section>
 
     <c:if test="${totalPages > 1}">
       <nav class="pager" aria-label="Phân trang">
