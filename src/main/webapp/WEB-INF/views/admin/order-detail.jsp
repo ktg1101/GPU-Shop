@@ -39,7 +39,7 @@
         <div class="detail-item"><span class="label">Người nhận</span><span class="value"><c:out value="${order.recipientName()}"/></span></div>
         <div class="detail-item"><span class="label">Số điện thoại</span><span class="value"><c:out value="${order.recipientPhone()}"/></span></div>
         <div class="detail-item"><span class="label">Địa chỉ</span><span class="value"><c:out value="${order.shippingAddress()}"/></span></div>
-        <div class="detail-item"><span class="label">Thanh toán</span><span class="value"><c:out value="${order.paymentLabel()}"/></span></div>
+        <div class="detail-item"><span class="label">Hình thức thanh toán</span><span class="value"><c:out value="${order.paymentLabel()}"/></span></div>
         <div class="detail-item"><span class="label">Trạng thái</span><span class="value"><span class="badge badge-${order.statusTone()}"><c:out value="${order.statusLabel()}"/></span></span></div>
         <div class="detail-item"><span class="label">Ngày đặt</span><span class="value"><c:out value="${order.createdAtText()}"/></span></div>
       </div>

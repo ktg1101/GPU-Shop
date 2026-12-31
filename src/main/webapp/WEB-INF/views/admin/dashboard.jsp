@@ -70,7 +70,7 @@
               <tbody>
                 <c:forEach var="order" items="${pendingOrders}">
                   <tr>
-                    <td data-label="Mã"><a href="<c:url value='/admin/orders/${order.id()}'/>">#<c:out value="${order.id()}"/></a></td>
+                    <td data-label="Mã" class="order-code"><a href="<c:url value='/admin/orders/${order.id()}'/>">#<c:out value="${order.id()}"/></a></td>
                     <td data-label="Khách"><c:out value="${order.customer()}"/></td>
                     <td data-label="Tổng" class="num"><fmt:formatNumber value="${order.total()}" maxFractionDigits="0"/> ₫</td>
                     <td data-label="Đặt lúc" class="nowrap"><c:out value="${order.createdAtText()}"/></td>

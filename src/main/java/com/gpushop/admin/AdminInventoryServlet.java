@@ -18,7 +18,7 @@ public final class AdminInventoryServlet extends HttpServlet {
         request.setAttribute("stocks", stocks);
         request.setAttribute("pageTitle", "Kho");
         request.setAttribute("activeNav", "inventory");
-        AdminSupport.notice(request, "Đã nhập kho.", "Không thể nhập kho. Vui lòng thử lại.",
+        AdminSupport.notice(request, "Đã tải lại tồn kho.", "Không thể tải tồn kho. Vui lòng thử lại.",
                 "Dữ liệu vừa được thay đổi. Hãy tải lại trang.");
         request.getRequestDispatcher("/WEB-INF/views/admin/inventory.jsp").forward(request, response);
     }

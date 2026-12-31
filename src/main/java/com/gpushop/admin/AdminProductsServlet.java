@@ -18,7 +18,7 @@ public final class AdminProductsServlet extends HttpServlet {
         request.setAttribute("products", products);
         request.setAttribute("pageTitle", "Sản phẩm");
         request.setAttribute("activeNav", "products");
-        AdminSupport.notice(request, "Đã lưu sản phẩm.", "Không thể lưu sản phẩm. Vui lòng kiểm tra lại.",
+        AdminSupport.notice(request, "Đã tải lại sản phẩm.", "Không thể tải sản phẩm. Vui lòng thử lại.",
                 "Dữ liệu vừa được thay đổi. Hãy tải lại trang.");
         request.getRequestDispatcher("/WEB-INF/views/admin/products.jsp").forward(request, response);
     }
