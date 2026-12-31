@@ -19,7 +19,7 @@
       </div>
     </c:if>
 
-    <p class="note">Dữ liệu mẫu để thiết kế giao diện; thao tác quản trị sẽ hoạt động khi nối xong phần nghiệp vụ.</p>
+    <p class="note">Dữ liệu mẫu; thao tác sẽ hoạt động khi nối xong phần nghiệp vụ.</p>
     <%@ include file="notices.jspf" %>
 
     <c:url var="confirmedUrl" value="/admin/orders"><c:param name="status" value="CONFIRMED"/></c:url>

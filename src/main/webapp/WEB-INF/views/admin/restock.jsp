@@ -7,7 +7,7 @@
       <h1 class="page-title">Nhập kho</h1>
     </div>
 
-    <p class="note">Dữ liệu mẫu để thiết kế giao diện; thao tác nhập kho sẽ hoạt động khi nối xong phần nghiệp vụ.</p>
+    <p class="note">Dữ liệu mẫu; nhập kho sẽ hoạt động khi nối xong phần nghiệp vụ.</p>
     <%@ include file="notices.jspf" %>
 
     <form action="<c:url value='${formAction}'/>" method="post" class="form-card" novalidate>
