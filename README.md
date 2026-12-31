@@ -21,6 +21,7 @@ docs/                             đánh giá và thiết kế
 1. `cp .env.example .env`, đặt `POSTGRES_PASSWORD`, `DB_MIGRATOR_PASSWORD`, `DB_APP_PASSWORD`.
 2. `docker compose up --build`
 3. Mở http://localhost:8080/ (trang chủ); `/health` kiểm tra ứng dụng, `/ready` kiểm tra cả database.
+4. Kết nối database từ máy (DBeaver/psql): `localhost:5555`, database `gpushop`, user `gpushop` (quản trị), `gpushop_migrator` (migration) hoặc `gpushop_app` (ứng dụng). Cổng chỉ bind `127.0.0.1`, không mở ra LAN.
 
 Nếu đã có volume database từ trước, chạy `docker compose down -v` (xoá dữ liệu dev) để tạo lại hai tài khoản.
 
