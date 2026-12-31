@@ -1,0 +1,11 @@
+<%@ page pageEncoding="UTF-8" %>
+<aside class="admin-side" aria-label="Điều hướng quản trị">
+  <a class="admin-brand" href="<c:url value='/admin'/>">GPUShop <span>Quản trị</span></a>
+  <nav class="admin-nav" aria-label="Quản trị">
+    <a href="<c:url value='/admin'/>" aria-current="${activeNav == 'dashboard' ? 'page' : 'false'}">Tổng quan</a>
+    <a href="<c:url value='/admin/orders'/>" aria-current="${activeNav == 'orders' ? 'page' : 'false'}">Đơn hàng</a>
+    <a href="<c:url value='/admin/products'/>" aria-current="${activeNav == 'products' ? 'page' : 'false'}">Sản phẩm</a>
+    <a href="<c:url value='/admin/inventory'/>" aria-current="${activeNav == 'inventory' ? 'page' : 'false'}">Kho</a>
+    <a href="<c:url value='/admin/users'/>" aria-current="${activeNav == 'users' ? 'page' : 'false'}">Tài khoản</a>
+  </nav>
+</aside>

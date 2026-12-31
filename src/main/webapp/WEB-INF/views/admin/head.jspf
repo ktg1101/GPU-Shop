@@ -1,0 +1,14 @@
+<%@ page pageEncoding="UTF-8" %>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><c:out value="${pageTitle}"/> – GPUShop Quản trị</title>
+  <link rel="stylesheet" href="<c:url value='/assets/css/admin.css?v=1'/>">
+  <fmt:setLocale value="vi_VN"/>
+</head>
+<body class="admin-body">
+<div class="admin-shell">
+<%@ include file="sidebar.jspf" %>
+  <main id="content" class="admin-main">
