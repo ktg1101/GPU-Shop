@@ -9,6 +9,9 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in .env}
       DB_MIGRATOR_PASSWORD: ${DB_MIGRATOR_PASSWORD:?set in .env}
       DB_APP_PASSWORD: ${DB_APP_PASSWORD:?set in .env}
+      DB_READER_PASSWORD: ${DB_READER_PASSWORD:?set in .env}
+      # Tạo cluster/database UTF8 + collation ICU tiếng Việt
+      POSTGRES_INITDB_ARGS: "--locale-provider=icu --icu-locale=vi-VN-x-icu --locale=C --encoding=UTF8"
     volumes:
       - pgdata:/var/lib/postgresql/data
       - ./db/init:/docker-entrypoint-initdb.d:ro
