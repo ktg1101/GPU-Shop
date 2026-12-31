@@ -39,13 +39,16 @@ Thêm thư viện: `postgresql`, HikariCP, BCrypt, SLF4J + Logback, JUnit 5, Tes
 
 ## 2. Dữ liệu
 
-`V1` giữ nguyên. Viết hết migration ngay giai đoạn 0 để 4 luồng không đụng số phiên bản. Bản đề xuất trong `docs/database-analysis-design.md` viết cho **SQL Server**, phải chuyển sang PostgreSQL (`TIMESTAMPTZ`, cột `version INT` thay `ROWVERSION`).
+`V1` giữ nguyên. Viết hết migration ngay giai đoạn 0 để 4 luồng không đụng số phiên bản. Bản đề xuất trong `docs/database-analysis-design.md` viết cho **SQL Server**, đã chuyển sang PostgreSQL (`TIMESTAMPTZ`, cột `version INT` thay `ROWVERSION`); tài liệu hiện mô tả đúng schema V1–V6.
 
 - `V2__catalog`: `chip_vendors`, `gpu_chips`, `brands`, `gpu_specs`, cổng, đầu nguồn, ảnh; cột mới cho `products` (`version`, `price > 0`).
-- `V3__identity_cart`: `addresses`, `cart_items`.
+- `V3__identity_cart`: `addresses`, `cart_items`, `login_attempts`; `users.created_at`.
 - `V4__order_inventory`: `payments`, `order_status_history`, `stock_movements`; thông tin người nhận, `payment_method`, `version`; thêm trạng thái `RETURNED`; đổi khóa chống trùng thành `UNIQUE (user_id, idempotency_key)`.
+- `V5__serial_expiry_integrity`: `orders.expires_at` + index chờ thanh toán, `uq_movements_sale` (mỗi đơn một dòng `SALE`/sản phẩm), đồng bộ `BIGINT` cho danh mục chip/hãng, `cart_items.added_at/updated_at`, siết quyền app/reader — bản nháp v1 có tạo `serial_units`.
+- `V6__align_v5_with_design`: xoá `serial_units` (thiết kế chốt hoãn serial/bảo hành sang giai đoạn 3), thêm `ix_products_active_price`, `ix_users_role_active`, siết `UPDATE` trên `payments` còn cột `status`, `provider_txn_id`, cấp `USAGE` schema cho `gpushop_reader`. V1–V5 không đổi.
 - Dữ liệu mẫu để thư mục riêng, chỉ nạp ở dev.
-- Hai tài khoản DB: `gpushop_migrator` (DDL), `gpushop_app` (chỉ DML).
+- Bốn tài khoản DB: `gpushop` (superuser, chỉ khởi tạo/quản trị), `gpushop_migrator` (DDL, sở hữu object), `gpushop_app` (DML; DELETE chỉ trên `cart_items`, `addresses`; `stock_movements`/`order_status_history`/`login_attempts` append-only; `payments` chỉ UPDATE cột `status`, `provider_txn_id`), `gpushop_reader` (chỉ SELECT). Tạo role ở `db/init/01-roles.sh` (volume mới) hoặc lệnh `psql` trong README (volume cũ); migration chỉ GRANT/REVOKE có guard `pg_roles`.
+- Collation: DB được `initdb` với ICU `vi-VN-x-icu` qua `POSTGRES_INITDB_ARGS` (ngoài Flyway), kiểm `datlocprovider, datcollate, datlocale` → `i | C | vi-VN-x-icu`; volume cũ phải `docker compose down -v` mới nhận.
 
 ## 3. Luồng lõi
 
@@ -100,7 +103,7 @@ Khi thêm VNPay: callback lặp, sai số tiền, chữ ký giả, callback đ�
 - `WEB-INF/web.xml`: trang lỗi 403/404/500/503, cookie `secure` ở production; SameSite=Lax trong `context.xml`.
 - `catalog/CatalogService.java`, `HomeServlet.java`: thay dữ liệu mẫu bằng `ProductRepository`, lọc và phân trang trong SQL.
 - `common/web/HealthServlet.java`: giữ `/health`, thêm `/ready` kiểm tra DB.
-- `compose.yaml`, `.env.example`: truyền biến DB cho `app`, tạo hai tài khoản, thêm Caddy.
+- `compose.yaml`, `.env.example`: truyền biến DB cho `app`, tạo bốn tài khoản DB, thêm Caddy.
 - `README.md` và hai tài liệu trong `docs/`: cập nhật phần còn ghi SQL Server.
 
 ## 6. Thứ tự làm
