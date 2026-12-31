@@ -12,7 +12,7 @@ jobs:
       - run: mvn -B verify
       - name: Run migrations on an empty database
         run: |
-          for v in POSTGRES_PASSWORD DB_MIGRATOR_PASSWORD DB_APP_PASSWORD; do
+          for v in POSTGRES_PASSWORD DB_MIGRATOR_PASSWORD DB_APP_PASSWORD DB_READER_PASSWORD; do
             echo "$v=Ci-$(openssl rand -hex 12)" >> .env
           done
           docker compose run --rm migrate
