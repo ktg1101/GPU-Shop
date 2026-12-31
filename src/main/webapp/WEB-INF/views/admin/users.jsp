@@ -22,7 +22,7 @@
         </c:when>
         <c:otherwise>
           <div class="table-wrap">
-            <table class="table">
+            <table class="table table-users">
               <thead>
                 <tr>
                   <th>Tên đăng nhập</th>

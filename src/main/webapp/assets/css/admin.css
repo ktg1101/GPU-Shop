@@ -113,35 +113,37 @@ a {
 .brand-text b { display: block; font-size: 15px; letter-spacing: -.01em; }
 .brand-text span { display: block; margin-top: 1px; color: var(--muted); font-size: 11px; font-weight: 500; }
 
-/* Ô tìm kiếm */
+/* Ô tìm kiếm: viền nằm trên input để đạt tương phản ≥3:1 (WCAG 1.4.11) */
 .side-search {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 8px;
   margin: 2px 0 4px;
-  padding: 8px 10px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--bg);
-  color: var(--muted);
-  font-size: 13px;
 }
 
-.side-search svg { flex: none; }
+.side-search svg {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+}
 
 .side-search input {
   width: 100%;
   min-width: 0;
-  padding: 0;
-  border: 0;
-  background: transparent;
+  padding: 8px 10px 8px 30px;
+  border: 1px solid var(--muted);
+  border-radius: 12px;
+  background: var(--bg);
   color: var(--text);
   font-family: inherit;
   font-size: 13px;
 }
 
 .side-search input::placeholder { color: var(--muted); opacity: 1; }
-.side-search:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.side-search input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .side-navrow { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 
@@ -191,6 +193,9 @@ a {
 
 .nav[aria-current="page"] .cnt { background: var(--accent); color: var(--bg); }
 
+/* Lối tắt trùng trong hàng nav chỉ hiện ở mobile (mục 12.5) */
+.nav-mobile-extra { display: none; }
+
 .side-status-row { display: flex; flex-direction: column; gap: 0; }
 
 .st {
@@ -228,6 +233,34 @@ a {
 .dot-info { background: var(--info); }
 .dot-danger { background: var(--danger); }
 .dot-empty { background: var(--line); opacity: .55; }
+
+/* Hình dạng phi màu cho biểu đồ chấm + chú giải (WCAG 1.4.1) */
+.shape {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 8px;
+  height: 8px;
+}
+
+.shape-done { border-radius: 50%; background: var(--success); }
+.shape-ship { border-radius: 2px; background: var(--info); }
+.shape-wait { border: 1.5px solid var(--warning); border-radius: 50%; background: var(--bg); }
+
+.shape-cancel::before,
+.shape-cancel::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 100%;
+  height: 1.5px;
+  border-radius: 1px;
+  background: var(--danger);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.shape-cancel::after { transform: translate(-50%, -50%) rotate(-45deg); }
 
 .side-user {
   display: flex;
@@ -568,7 +601,8 @@ a {
   height: 100%;
 }
 
-.chart-col i { display: block; flex: none; width: 8px; height: 8px; border-radius: 50%; }
+.chart-col .shape,
+.chart-col .dot { display: block; flex: none; width: 8px; height: 8px; }
 .chart-col.future .dot-empty { opacity: .28; }
 
 .chart-col.peak::after {
@@ -638,8 +672,11 @@ a {
   color: var(--text);
   font-size: 12px;
   font-weight: 600;
+  text-decoration: none;
   white-space: nowrap;
 }
+
+.more:hover { text-decoration: underline; }
 
 .tabs-mini { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px; }
 
@@ -772,7 +809,8 @@ a {
   font-size: 11.5px;
 }
 
-.listfoot a { color: var(--text); font-weight: 600; }
+.listfoot a { color: var(--text); font-weight: 600; text-decoration: none; }
+.listfoot a:hover { text-decoration: underline; }
 
 /* Cần bạn xử lý */
 .nu-badge {
@@ -845,10 +883,14 @@ a {
 
 .table {
   width: 100%;
+  min-width: 680px;
   border-collapse: collapse;
   font-size: 14px;
   line-height: 1.45;
 }
+
+.table-users { min-width: 780px; }
+.table-inventory { min-width: 720px; }
 
 .table th {
   padding: 8px 12px 10px;
@@ -954,7 +996,7 @@ a {
   width: 100%;
   min-height: 44px;
   padding: 8px 12px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--muted);
   border-radius: 12px;
   background: var(--bg);
   color: var(--text);
@@ -1071,6 +1113,8 @@ a {
 
   .admin-brand { min-height: 44px; padding: 2px 2px 8px; }
   .side-search, .side-sec, .side-user { display: none; }
+  .side-navrow-shortcuts { display: none; }
+  .nav-mobile-extra { display: flex; }
 
   .side-navrow {
     flex-direction: row;
@@ -1118,7 +1162,7 @@ a {
   .bignum b { font-size: 52px; }
   .hero-note { max-width: none; }
   .chart { height: 130px; }
-  .chart-col i { width: 6px; height: 6px; }
+  .chart-col .shape, .chart-col .dot { width: 6px; height: 6px; }
   .chart-col.peak::after { left: auto; right: 0; transform: none; }
 
   .quick { flex-wrap: wrap; padding: 10px 10px 8px; }
@@ -1139,6 +1183,7 @@ a {
   .form-card, .confirm-card { padding: 18px 14px; }
 
   .table thead { display: none; }
+  .table, .table-users, .table-inventory { min-width: 0; }
   .table, .table tbody, .table tr, .table td { display: block; width: 100%; }
 
   .table tr {

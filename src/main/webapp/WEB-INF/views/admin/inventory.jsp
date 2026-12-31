@@ -27,7 +27,7 @@
         </c:when>
         <c:otherwise>
           <div class="table-wrap">
-            <table class="table">
+            <table class="table table-inventory">
               <thead>
                 <tr>
                   <th>SKU</th>

@@ -20,7 +20,9 @@ public final class AdminMockData {
     static final DateTimeFormatter CLOCK = DateTimeFormatter.ofPattern("HH:mm").withZone(ZONE);
     static final DateTimeFormatter SHORT_DATE_TIME = DateTimeFormatter.ofPattern("dd/MM HH:mm").withZone(ZONE);
     static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("dd/MM/yyyy").withZone(ZONE);
-    /** Giờ mốc của ngày mẫu trên biểu đồ (đơn mẫu có tới 18:xx); giờ sau mốc này là "chưa tới". */
+    /** Mốc dữ liệu mẫu cố định cho toàn bộ admin (mục 12.5); khi nối backend thật sẽ dùng Instant.now(). */
+    static final Instant SAMPLE_NOW = LocalDateTime.of(2026, 12, 31, 18, 25).atZone(ZONE).toInstant();
+    /** Giờ sau mốc này là "chưa tới" trên biểu đồ mẫu. */
     static final int SAMPLE_NOW_HOUR = 18;
     static final long CURRENT_USER_ID = 1L;
 
@@ -316,7 +318,7 @@ public final class AdminMockData {
     }
 
     static String clock() {
-        return CLOCK.format(Instant.now());
+        return CLOCK.format(SAMPLE_NOW);
     }
 
     static String money(BigDecimal value) {
@@ -442,6 +444,27 @@ public final class AdminMockData {
 
         public String tip() {
             return count() + " đơn · " + label();
+        }
+
+        /** Nhãn phi màu cho trình đọc màn hình: "09:00 — 8 đơn: 5 hoàn tất, 1 đang giao, 2 chờ đóng gói". */
+        public String summaryLabel() {
+            if (isEmpty()) {
+                return label() + " — 0 đơn";
+            }
+            List<String> parts = new ArrayList<>();
+            if (completed > 0) {
+                parts.add(completed + " hoàn tất");
+            }
+            if (shipping > 0) {
+                parts.add(shipping + " đang giao");
+            }
+            if (waiting > 0) {
+                parts.add(waiting + " chờ đóng gói");
+            }
+            if (cancelled > 0) {
+                parts.add(cancelled + " hủy hoặc hoàn");
+            }
+            return label() + " — " + count() + " đơn: " + String.join(", ", parts);
         }
 
         /** Căn nhãn nổi theo cột để không tràn ngang ở hai mép biểu đồ. */

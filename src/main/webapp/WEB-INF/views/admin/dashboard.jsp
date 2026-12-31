@@ -46,10 +46,10 @@
         <div class="hero-head">
           <h2 id="today-title">Đơn hôm nay</h2>
           <ul class="legend" aria-label="Chú giải trạng thái">
-            <li><i class="dot dot-warning" aria-hidden="true"></i>Chờ đóng gói</li>
-            <li><i class="dot dot-success" aria-hidden="true"></i>Hoàn tất</li>
-            <li><i class="dot dot-info" aria-hidden="true"></i>Đang giao</li>
-            <li><i class="dot dot-danger" aria-hidden="true"></i>Hủy / hoàn</li>
+            <li><i class="shape shape-wait" aria-hidden="true"></i>Chờ đóng gói</li>
+            <li><i class="shape shape-done" aria-hidden="true"></i>Hoàn tất</li>
+            <li><i class="shape shape-ship" aria-hidden="true"></i>Đang giao</li>
+            <li><i class="shape shape-cancel" aria-hidden="true"></i>Hủy / hoàn</li>
           </ul>
         </div>
         <span class="pill-sel">Mọi trạng thái ▾</span>
@@ -66,24 +66,59 @@
           </dl>
         </div>
         <div class="chart-wrap">
-          <div class="chart" role="img" aria-label="<c:out value='${chartLabel}'/>">
+          <div class="chart" role="group" aria-label="<c:out value='${chartLabel}'/>">
             <c:forEach var="bucket" items="${chartHours}">
-              <div class="chart-col<c:if test="${bucket.hour() > nowHour}"> future</c:if><c:if test="${bucket.hour() == peakHour}"> peak <c:out value="${bucket.tipAlign()}"/></c:if>" title="<c:out value='${bucket.tip()}'/>"<c:if test="${bucket.hour() == peakHour}"> data-tip="<c:out value='${bucket.tip()}'/>"</c:if>>
+              <div class="chart-col<c:if test="${bucket.hour() > nowHour}"> future</c:if><c:if test="${bucket.hour() == peakHour}"> peak <c:out value="${bucket.tipAlign()}"/></c:if>" role="img" aria-label="<c:out value='${bucket.summaryLabel()}'/>" title="<c:out value='${bucket.summaryLabel()}'/>"<c:if test="${bucket.hour() == peakHour}"> data-tip="<c:out value='${bucket.tip()}'/>"</c:if>>
                 <c:choose>
                   <c:when test="${bucket.hour() > nowHour or bucket.isEmpty()}">
                     <i class="dot dot-empty"></i>
                   </c:when>
                   <c:otherwise>
-                    <c:forEach begin="1" end="${bucket.completed()}"><i class="dot dot-success"></i></c:forEach>
-                    <c:forEach begin="1" end="${bucket.shipping()}"><i class="dot dot-info"></i></c:forEach>
-                    <c:forEach begin="1" end="${bucket.waiting()}"><i class="dot dot-warning"></i></c:forEach>
-                    <c:forEach begin="1" end="${bucket.cancelled()}"><i class="dot dot-danger"></i></c:forEach>
+                    <c:forEach begin="1" end="${bucket.completed()}"><i class="shape shape-done"></i></c:forEach>
+                    <c:forEach begin="1" end="${bucket.shipping()}"><i class="shape shape-ship"></i></c:forEach>
+                    <c:forEach begin="1" end="${bucket.waiting()}"><i class="shape shape-wait"></i></c:forEach>
+                    <c:forEach begin="1" end="${bucket.cancelled()}"><i class="shape shape-cancel"></i></c:forEach>
                   </c:otherwise>
                 </c:choose>
               </div>
             </c:forEach>
           </div>
           <div class="axis" aria-hidden="true"><span>00</span><span>04</span><span>08</span><span>12</span><span>16</span><span>20</span><span>24</span></div>
+          <div class="sr-only">
+            <table>
+              <caption>Số đơn theo giờ và trạng thái trong ngày (dữ liệu mẫu)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Giờ</th>
+                  <th scope="col">Hoàn tất</th>
+                  <th scope="col">Đang giao</th>
+                  <th scope="col">Chờ đóng gói</th>
+                  <th scope="col">Hủy/hoàn</th>
+                  <th scope="col">Tổng</th>
+                </tr>
+              </thead>
+              <tbody>
+                <c:forEach var="row" items="${chartHours}">
+                  <tr>
+                    <th scope="row"><c:out value="${row.label()}"/></th>
+                    <td><c:out value="${row.completed()}"/></td>
+                    <td><c:out value="${row.shipping()}"/></td>
+                    <td><c:out value="${row.waiting()}"/></td>
+                    <td><c:out value="${row.cancelled()}"/></td>
+                    <td><c:out value="${row.count()}"/></td>
+                  </tr>
+                </c:forEach>
+                <tr>
+                  <th scope="row">Tổng</th>
+                  <td><c:out value="${todayCompleted}"/></td>
+                  <td><c:out value="${todayShipping}"/></td>
+                  <td><c:out value="${todayWaiting}"/></td>
+                  <td><c:out value="${todayCancelled}"/></td>
+                  <td><c:out value="${todayTotal}"/></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
 

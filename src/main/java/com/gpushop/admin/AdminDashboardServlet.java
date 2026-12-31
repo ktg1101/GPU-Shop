@@ -24,7 +24,7 @@ public final class AdminDashboardServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        Instant now = Instant.now();
+        Instant now = AdminMockData.SAMPLE_NOW;
         boolean empty = AdminSupport.isEmptyState(request);
         String tab = "packing".equals(request.getParameter("tab")) ? "packing" : "confirmed";
         String range = request.getParameter("range");
@@ -120,6 +120,8 @@ public final class AdminDashboardServlet extends HttpServlet {
         request.setAttribute("nowHour", AdminMockData.SAMPLE_NOW_HOUR);
         request.setAttribute("todayTotal", todayTotal);
         request.setAttribute("todayCompleted", todayCompleted);
+        request.setAttribute("todayShipping", todayShipping);
+        request.setAttribute("todayWaiting", todayWaiting);
         request.setAttribute("todayInProgress", todayInProgress);
         request.setAttribute("todayCancelled", todayCancelled);
         request.setAttribute("todayPercentText", percentText);
