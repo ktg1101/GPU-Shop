@@ -16,8 +16,9 @@ public final class AdminInventoryServlet extends HttpServlet {
                 ? List.of()
                 : AdminMockData.STOCKS;
         request.setAttribute("stocks", stocks);
-        request.setAttribute("pageTitle", "Kho");
-        request.setAttribute("activeNav", "inventory");
+        AdminSupport.chrome(request, "inventory");
+        AdminSupport.pageHead(request, "GPUSHOP / KHO", "Kho",
+                stocks.size() + " SKU · Cập nhật " + AdminMockData.clock());
         AdminSupport.notice(request, "Đã tải lại tồn kho.", "Không thể tải tồn kho. Vui lòng thử lại.",
                 "Dữ liệu vừa được thay đổi. Hãy tải lại trang.");
         request.getRequestDispatcher("/WEB-INF/views/admin/inventory.jsp").forward(request, response);

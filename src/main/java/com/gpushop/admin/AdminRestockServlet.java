@@ -38,8 +38,9 @@ public final class AdminRestockServlet extends HttpServlet {
         request.setAttribute("quantityError", quantityError);
         request.setAttribute("formAction", "/admin/inventory/restock");
         request.setAttribute("backUrl", "/admin/inventory");
-        request.setAttribute("pageTitle", "Nhập kho");
-        request.setAttribute("activeNav", "inventory");
+        AdminSupport.chrome(request, "inventory");
+        AdminSupport.pageHead(request, "GPUSHOP / KHO", "Nhập kho",
+                stock.sku() + " – " + stock.name());
         AdminSupport.notice(request, "Đã nhập kho.", "Không thể nhập kho. Vui lòng kiểm tra lại.",
                 "Dữ liệu vừa được thay đổi. Hãy tải lại trang.");
         request.getRequestDispatcher("/WEB-INF/views/admin/restock.jsp").forward(request, response);

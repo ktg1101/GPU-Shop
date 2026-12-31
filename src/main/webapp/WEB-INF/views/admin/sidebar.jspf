@@ -1,11 +1,65 @@
 <%@ page pageEncoding="UTF-8" %>
 <aside class="admin-side" aria-label="Điều hướng quản trị">
-  <a class="admin-brand" href="<c:url value='/admin'/>">GPUShop <span>Quản trị</span></a>
-  <nav class="admin-nav" aria-label="Quản trị">
-    <a href="<c:url value='/admin'/>" aria-current="${activeNav == 'dashboard' ? 'page' : 'false'}">Tổng quan</a>
-    <a href="<c:url value='/admin/orders'/>" aria-current="${activeNav == 'orders' ? 'page' : 'false'}">Đơn hàng</a>
-    <a href="<c:url value='/admin/products'/>" aria-current="${activeNav == 'products' ? 'page' : 'false'}">Sản phẩm</a>
-    <a href="<c:url value='/admin/inventory'/>" aria-current="${activeNav == 'inventory' ? 'page' : 'false'}">Kho</a>
-    <a href="<c:url value='/admin/users'/>" aria-current="${activeNav == 'users' ? 'page' : 'false'}">Tài khoản</a>
-  </nav>
+  <a class="admin-brand" href="<c:url value='/admin'/>">
+    <span class="brand-mark" aria-hidden="true">G<i></i></span>
+    <span class="brand-text"><b>GPUShop</b><span>Quản trị</span></span>
+  </a>
+
+  <form class="side-search" action="<c:url value='/admin/orders'/>" method="get" role="search">
+    <label class="sr-only" for="side-q">Tìm kiếm</label>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="side-q" name="q" type="search" placeholder="Tìm mã đơn, SKU, khách…" value="<c:out value='${searchQuery}'/>">
+  </form>
+
+  <div class="side-navrow">
+    <p class="side-sec">Bán hàng</p>
+    <a class="nav" href="<c:url value='/admin'/>" aria-current="${activeNav == 'dashboard' ? 'page' : 'false'}">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+      Tổng quan
+    </a>
+    <a class="nav" href="<c:url value='/admin/orders'/>" aria-current="${activeNav == 'orders' ? 'page' : 'false'}">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h14v16l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h4"/></svg>
+      Đơn hàng <span class="cnt"><c:out value="${navOrdersCount}"/></span>
+    </a>
+    <a class="nav" href="<c:url value='/admin/products'/>" aria-current="${activeNav == 'products' ? 'page' : 'false'}">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+      Sản phẩm <span class="cnt"><c:out value="${navProductsCount}"/></span>
+    </a>
+
+    <p class="side-sec">Kho &amp; tài khoản</p>
+    <a class="nav" href="<c:url value='/admin/inventory'/>" aria-current="${activeNav == 'inventory' ? 'page' : 'false'}">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 9l9-5 9 5v11H3z"/><path d="M8 20v-6h8v6"/></svg>
+      Kho <span class="cnt"><c:out value="${navInventoryCount}"/></span>
+    </a>
+    <a class="nav" href="<c:url value='/admin/users'/>" aria-current="${activeNav == 'users' ? 'page' : 'false'}">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3 2.7-5 6-5s6 2 6 5"/><path d="M17 11a3 3 0 100-6M21 20c0-2.4-1.6-4.2-4-4.8"/></svg>
+      Tài khoản <span class="cnt"><c:out value="${navUsersCount}"/></span>
+    </a>
+  </div>
+
+  <p class="side-sec">Đang diễn ra</p>
+  <div class="side-status-row">
+    <c:url var="sideConfirmedUrl" value="/admin/orders"><c:param name="status" value="CONFIRMED"/></c:url>
+    <c:url var="sideShippedUrl" value="/admin/orders"><c:param name="status" value="SHIPPED"/></c:url>
+    <a class="st" href="${sideConfirmedUrl}"><i class="dot dot-warning" aria-hidden="true"></i>Chờ đóng gói <span class="cnt"><c:out value="${sideConfirmed}"/></span></a>
+    <a class="st" href="${sideShippedUrl}"><i class="dot dot-info" aria-hidden="true"></i>Đang giao <span class="cnt"><c:out value="${sideShipped}"/></span></a>
+    <a class="st" href="<c:url value='/admin/inventory'/>"><i class="dot dot-danger" aria-hidden="true"></i>Sắp hết <span class="cnt"><c:out value="${sideLow}"/></span></a>
+  </div>
+
+  <div class="side-navrow">
+    <p class="side-sec">Lối tắt</p>
+    <a class="nav" href="<c:url value='/admin/products/new'/>">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      Thêm sản phẩm
+    </a>
+    <a class="nav" href="<c:url value='/admin/inventory/ledger'/>" aria-current="${activeNav == 'ledger' ? 'page' : 'false'}">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+      Sổ kho
+    </a>
+  </div>
+
+  <div class="side-user">
+    <span class="ava-s" aria-hidden="true"><c:out value="${operatorInitials}"/></span>
+    <div><b><c:out value="${operatorName}"/></b><span><c:out value="${operatorEmail}"/></span></div>
+  </div>
 </aside>

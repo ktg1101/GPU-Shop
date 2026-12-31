@@ -18,6 +18,10 @@ public final class AdminMockData {
     static final ZoneId ZONE = ZoneId.of("Asia/Ho_Chi_Minh");
     static final DateTimeFormatter DATE_TIME = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm").withZone(ZONE);
     static final DateTimeFormatter CLOCK = DateTimeFormatter.ofPattern("HH:mm").withZone(ZONE);
+    static final DateTimeFormatter SHORT_DATE_TIME = DateTimeFormatter.ofPattern("dd/MM HH:mm").withZone(ZONE);
+    static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("dd/MM/yyyy").withZone(ZONE);
+    /** Giờ mốc của ngày mẫu trên biểu đồ (đơn mẫu có tới 18:xx); giờ sau mốc này là "chưa tới". */
+    static final int SAMPLE_NOW_HOUR = 18;
     static final long CURRENT_USER_ID = 1L;
 
     private AdminMockData() {
@@ -74,6 +78,48 @@ public final class AdminMockData {
 
         public List<StatusEvent> history() {
             return AdminMockData.history(status, createdAt);
+        }
+
+        public String initials() {
+            return AdminMockData.initials(customer);
+        }
+
+        public String shortCreatedAt() {
+            return SHORT_DATE_TIME.format(createdAt);
+        }
+
+        /** Số bước đã đi trên tiến trình 5 chấm: Đặt · Xác nhận · Đóng gói · Giao · Hoàn tất. */
+        public int progress() {
+            return switch (status) {
+                case CONFIRMED -> 2;
+                case PACKING -> 3;
+                case SHIPPED -> 4;
+                case COMPLETED -> 5;
+                default -> 1;
+            };
+        }
+
+        public String firstLineSummary() {
+            OrderService.OrderLine first = lines.get(0);
+            return first.sku() + " ×" + first.quantity();
+        }
+
+        public String handleActionLabel() {
+            if (canPack()) {
+                return "Đóng gói";
+            }
+            return canShip() ? "Giao hàng" : "Mở";
+        }
+
+        public String handleActionPath() {
+            long id = this.id();
+            if (canPack()) {
+                return "/admin/orders/" + id + "/pack";
+            }
+            if (canShip()) {
+                return "/admin/orders/" + id + "/ship";
+            }
+            return "/admin/orders/" + id;
         }
     }
 
@@ -208,7 +254,7 @@ public final class AdminMockData {
                     "AMD-9060XT", 1),
             order(1007, "Ngô Minh Tuấn", OrderStatus.CONFIRMED, at(2026, 12, 30, 8, 10),
                     "AMD-9070XT", 1),
-            order(1008, "Bùi Thanh Mai", OrderStatus.CONFIRMED, at(2026, 12, 31, 9, 30),
+            order(1008, "Bùi Thanh Mai", OrderStatus.PACKING, at(2026, 12, 31, 9, 30),
                     "AMD-9060XT", 2),
             order(1009, "Hoàng Văn Nam", OrderStatus.PACKING, at(2026, 12, 31, 10, 45),
                     "NV-5090", 1),
@@ -216,7 +262,7 @@ public final class AdminMockData {
                     "AMD-9070", 1),
             order(1011, "Trịnh Quang Hải", OrderStatus.SHIPPED, at(2026, 12, 28, 13, 40),
                     "NV-5070TI", 1),
-            order(1012, "Lý Thị Ngọc", OrderStatus.PACKING, at(2026, 12, 29, 16, 0),
+            order(1012, "Lý Thị Ngọc", OrderStatus.CONFIRMED, at(2026, 12, 29, 16, 0),
                     "NV-5070", 1),
             order(1013, "Dương Minh Khoa", OrderStatus.COMPLETED, at(2026, 12, 24, 9, 50),
                     "NV-5080", 1),
@@ -378,5 +424,112 @@ public final class AdminMockData {
             default -> "123 Đường Mẫu, TP. Hồ Chí Minh";
         };
         return new Order(id, customer, status, createdAt, customer, phone, address, "COD", List.copyOf(lines));
+    }
+
+    /** Một cột giờ trên biểu đồ chấm 24 giờ của Tổng quan (dữ liệu mẫu). */
+    public record HourBucket(int hour, int completed, int shipping, int waiting, int cancelled) {
+        public int count() {
+            return completed + shipping + waiting + cancelled;
+        }
+
+        public boolean isEmpty() {
+            return count() == 0;
+        }
+
+        public String label() {
+            return String.format("%02d:00", hour);
+        }
+
+        public String tip() {
+            return count() + " đơn · " + label();
+        }
+
+        /** Căn nhãn nổi theo cột để không tràn ngang ở hai mép biểu đồ. */
+        public String tipAlign() {
+            if (hour <= 2) {
+                return "tip-left";
+            }
+            return hour >= 21 ? "tip-right" : "";
+        }
+    }
+
+    /** 42 đơn mẫu hôm nay: 28 hoàn tất, 11 đang xử lý (5 đang giao, 6 chờ/đóng gói), 3 hủy/hoàn. */
+    static final List<HourBucket> TODAY_HOURS = List.of(
+            new HourBucket(0, 1, 0, 0, 0),
+            new HourBucket(1, 0, 0, 0, 0),
+            new HourBucket(2, 0, 0, 0, 0),
+            new HourBucket(3, 0, 0, 0, 0),
+            new HourBucket(4, 1, 0, 0, 0),
+            new HourBucket(5, 0, 0, 0, 1),
+            new HourBucket(6, 2, 0, 0, 0),
+            new HourBucket(7, 1, 0, 1, 0),
+            new HourBucket(8, 3, 1, 0, 0),
+            new HourBucket(9, 5, 1, 2, 0),
+            new HourBucket(10, 4, 1, 1, 0),
+            new HourBucket(11, 3, 0, 1, 0),
+            new HourBucket(12, 2, 0, 0, 1),
+            new HourBucket(13, 1, 1, 0, 0),
+            new HourBucket(14, 2, 0, 0, 0),
+            new HourBucket(15, 1, 0, 1, 0),
+            new HourBucket(16, 1, 1, 0, 0),
+            new HourBucket(17, 0, 0, 0, 1),
+            new HourBucket(18, 1, 0, 0, 0),
+            new HourBucket(19, 0, 0, 0, 0),
+            new HourBucket(20, 0, 0, 0, 0),
+            new HourBucket(21, 0, 0, 0, 0),
+            new HourBucket(22, 0, 0, 0, 0),
+            new HourBucket(23, 0, 0, 0, 0));
+
+    static List<HourBucket> emptyHours() {
+        List<HourBucket> hours = new ArrayList<>();
+        for (int hour = 0; hour < 24; hour++) {
+            hours.add(new HourBucket(hour, 0, 0, 0, 0));
+        }
+        return List.copyOf(hours);
+    }
+
+    /** Thời gian xử lý mẫu (tạo → hoàn tất) của một đơn hoàn tất trong giờ h; trung bình 252 phút. */
+    static int handlingMinutes(int hour) {
+        return 253 + ((hour * 53) % 97) - 48;
+    }
+
+    static String initials(String name) {
+        String[] parts = name.trim().split("\\s+");
+        if (parts.length == 1) {
+            return parts[0].substring(0, 1).toUpperCase(Locale.ROOT);
+        }
+        String first = parts[parts.length - 2].substring(0, 1);
+        String last = parts[parts.length - 1].substring(0, 1);
+        return (first + last).toUpperCase(Locale.ROOT);
+    }
+
+    static String waitText(Instant createdAt, Instant now) {
+        Duration waited = Duration.between(createdAt, now);
+        if (waited.isNegative() || waited.toMinutes() < 1) {
+            return "vừa xong";
+        }
+        long days = waited.toDays();
+        long hours = waited.toHoursPart();
+        long minutes = waited.toMinutesPart();
+        if (days > 0) {
+            return days + " ngày " + hours + " giờ";
+        }
+        if (hours > 0) {
+            return hours + " giờ " + minutes + " phút";
+        }
+        return minutes + " phút";
+    }
+
+    static String dateLine(Instant now) {
+        String weekday = switch (now.atZone(ZONE).getDayOfWeek()) {
+            case MONDAY -> "Thứ Hai";
+            case TUESDAY -> "Thứ Ba";
+            case WEDNESDAY -> "Thứ Tư";
+            case THURSDAY -> "Thứ Năm";
+            case FRIDAY -> "Thứ Sáu";
+            case SATURDAY -> "Thứ Bảy";
+            case SUNDAY -> "Chủ nhật";
+        };
+        return weekday + ", " + DATE.format(now);
     }
 }

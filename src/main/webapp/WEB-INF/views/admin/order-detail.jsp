@@ -3,26 +3,31 @@
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 <%@ include file="head.jspf" %>
 
-    <div class="page-head">
-      <h1 class="page-title">Đơn #<c:out value="${order.id()}"/></h1>
-      <div class="page-actions">
-        <a class="btn btn-secondary" href="<c:url value='/admin/orders'/>">Danh sách đơn</a>
+    <header class="page-top">
+      <div class="page-heading">
+        <p class="eyebrow"><c:out value="${pageEyebrow}"/></p>
+        <h1><c:out value="${pageTitle}"/></h1>
+        <p class="page-sub"><c:out value="${pageSubtitle}"/></p>
       </div>
-    </div>
+      <div class="page-actions">
+        <a class="btn gho" href="<c:url value='/admin/orders'/>">Danh sách đơn</a>
+      </div>
+    </header>
+
+    <%@ include file="notices.jspf" %>
 
     <p class="note">Dữ liệu mẫu; thao tác sẽ hoạt động khi nối xong phần nghiệp vụ.</p>
-    <%@ include file="notices.jspf" %>
 
     <c:if test="${order.canPack() or order.canShip() or order.canComplete() or order.canCancel() or order.canReturn()}">
       <div class="page-actions order-actions" role="group" aria-label="Thao tác đơn">
         <c:if test="${order.canPack()}">
-          <a class="btn" href="<c:url value='/admin/orders/${order.id()}/pack'/>">Đóng gói</a>
+          <a class="btn pri" href="<c:url value='/admin/orders/${order.id()}/pack'/>">Đóng gói</a>
         </c:if>
         <c:if test="${order.canShip()}">
-          <a class="btn" href="<c:url value='/admin/orders/${order.id()}/ship'/>">Giao hàng</a>
+          <a class="btn pri" href="<c:url value='/admin/orders/${order.id()}/ship'/>">Giao hàng</a>
         </c:if>
         <c:if test="${order.canComplete()}">
-          <a class="btn" href="<c:url value='/admin/orders/${order.id()}/complete'/>">Hoàn tất</a>
+          <a class="btn pri" href="<c:url value='/admin/orders/${order.id()}/complete'/>">Hoàn tất</a>
         </c:if>
         <c:if test="${order.canCancel()}">
           <a class="btn btn-danger" href="<c:url value='/admin/orders/${order.id()}/cancel'/>">Hủy</a>
