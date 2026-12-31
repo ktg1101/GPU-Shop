@@ -59,6 +59,12 @@ public final class SecurityFilter extends HttpFilter {
         boolean adminArea = under(path, "/admin");
         if (adminArea || under(path, "/account")) {
             if (session.getAttribute("userId") == null) {
+                // Tạm thời: giao diện /admin/* đang dựng với dữ liệu mẫu, chưa có đăng nhập.
+                // Chỉ cho GET đi qua để xem thiết kế; bỏ nhánh này khi nối xong IdentityService/LoginServlet.
+                if (adminArea && (method.equals("GET") || method.equals("HEAD"))) {
+                    chain.doFilter(request, response);
+                    return;
+                }
                 response.sendRedirect(request.getContextPath() + "/login");
                 return;
             }

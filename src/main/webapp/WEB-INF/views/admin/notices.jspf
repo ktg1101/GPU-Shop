@@ -1,0 +1,4 @@
+<%@ page pageEncoding="UTF-8" %>
+<c:if test="${not empty notice}">
+  <div class="notice notice-${notice}" role="${notice == 'error' ? 'alert' : 'status'}"><c:out value="${noticeText}"/></div>
+</c:if>
