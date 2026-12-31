@@ -111,6 +111,7 @@ a {
 .note { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
 .meta { color: var(--muted); font-size: 14px; }
 .nowrap { white-space: nowrap; }
+.order-code { white-space: nowrap; }
 
 /* Thông báo */
 .notice {
@@ -184,7 +185,7 @@ a {
 .section-title { font-size: 16px; font-weight: 700; line-height: 1.25; }
 
 /* Bảng */
-.table-wrap { width: 100%; }
+.table-wrap { width: 100%; max-width: 100%; overflow-x: auto; }
 
 .table {
   width: 100%;
@@ -207,7 +208,7 @@ a {
   padding: 8px 12px;
   border-bottom: 1px solid var(--line);
   vertical-align: top;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .table tbody tr:hover { background: var(--soft); }
@@ -221,6 +222,7 @@ a {
 .row-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 .table .actions { text-align: right; }
 .table td.actions .row-actions { justify-content: flex-end; }
+.table td[data-label="Email"] { overflow-wrap: anywhere; }
 
 /* Nhãn trạng thái: chữ + viền màu */
 .badge {
@@ -438,7 +440,7 @@ a {
 
 .detail-item { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .detail-item .label { color: var(--muted); font-size: 14px; }
-.detail-item .value { overflow-wrap: anywhere; }
+.detail-item .value { overflow-wrap: break-word; }
 
 .total-line {
   display: flex;
@@ -485,6 +487,12 @@ a {
 
 .brand-name.nvidia::before { background: var(--nvidia); }
 .brand-name.amd::before { background: var(--amd); }
+
+@media (min-width: 761px) and (max-width: 900px) {
+  .admin-main { padding: 24px 16px 32px; }
+  .table th, .table td { padding: 8px 4px; }
+  .table .nowrap { white-space: normal; }
+}
 
 @media (max-width: 760px) {
   .admin-shell { flex-direction: column; }

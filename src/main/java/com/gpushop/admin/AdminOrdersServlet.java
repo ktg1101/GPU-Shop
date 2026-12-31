@@ -49,7 +49,7 @@ public final class AdminOrdersServlet extends HttpServlet {
         }
         request.setAttribute("pageTitle", "Đơn hàng");
         request.setAttribute("activeNav", "orders");
-        AdminSupport.notice(request, "Đã cập nhật đơn hàng.", "Không thể cập nhật đơn hàng. Vui lòng thử lại.",
+        AdminSupport.notice(request, "Đã tải lại danh sách đơn.", "Không thể tải đơn hàng. Vui lòng thử lại.",
                 "Đơn vừa được thay đổi. Hãy tải lại trang.");
         request.getRequestDispatcher("/WEB-INF/views/admin/orders.jsp").forward(request, response);
     }

@@ -18,8 +18,7 @@ public final class AdminUsersServlet extends HttpServlet {
         request.setAttribute("users", users);
         request.setAttribute("pageTitle", "Tài khoản");
         request.setAttribute("activeNav", "users");
-        AdminSupport.notice(request, "Đã cập nhật trạng thái tài khoản.",
-                "Không thể cập nhật tài khoản. Vui lòng thử lại.",
+        AdminSupport.notice(request, "Đã tải lại danh sách tài khoản.", "Không thể tải tài khoản. Vui lòng thử lại.",
                 "Dữ liệu vừa được thay đổi. Hãy tải lại trang.");
         request.getRequestDispatcher("/WEB-INF/views/admin/users.jsp").forward(request, response);
     }

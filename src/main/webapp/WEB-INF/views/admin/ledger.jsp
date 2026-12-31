@@ -37,7 +37,7 @@
                   <td data-label="Thời gian" class="nowrap"><c:out value="${movement.at()}"/></td>
                   <td data-label="Loại"><c:out value="${movement.type()}"/></td>
                   <td data-label="Thay đổi" class="num"><c:out value="${movement.deltaText()}"/></td>
-                  <td data-label="Mã đơn">
+                  <td data-label="Mã đơn" class="order-code">
                     <c:choose>
                       <c:when test="${not empty movement.orderId()}">
                         <a href="<c:url value='/admin/orders/${movement.orderId()}'/>">#<c:out value="${movement.orderId()}"/></a>

@@ -41,7 +41,7 @@ public final class AdminMockData {
         }
 
         public String paymentLabel() {
-            return "COD".equals(paymentMethod) ? "Khi nhận hàng (COD)" : paymentMethod;
+            return "COD".equals(paymentMethod) ? "Thanh toán khi nhận hàng" : paymentMethod;
         }
 
         public String statusLabel() {
