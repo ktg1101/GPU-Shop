@@ -21,8 +21,7 @@ BEGIN
     GRANT UPDATE (status, provider_txn_id) ON payments TO gpushop_app;
   END IF;
 
-  -- Trên volume tạo trước khi có 01-roles.sh, reader có thể thiếu quyền vào schema public
-  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'gpushop_reader') THEN
-    GRANT USAGE ON SCHEMA public TO gpushop_reader;
-  END IF;
+  -- Không GRANT USAGE schema public cho gpushop_reader ở đây: migrator không sở hữu
+  -- schema public nên câu lệnh chỉ là no-op kèm WARNING 01007. Quyền USAGE của reader
+  -- do db/init/01-roles.sh (volume mới) hoặc lệnh psql superuser trong README (volume cũ) cấp.
 END $$;

@@ -83,7 +83,7 @@ Bốn role, mật khẩu lấy từ `.env` (không commit):
 | `gpushop` | superuser | chỉ khởi tạo cluster và quản trị (`shared_buffers`, `pg_dump`, tạo role) |
 | `gpushop_migrator` | `LOGIN`, `CREATE` trên schema `public`, sở hữu mọi object do Flyway tạo | chạy Flyway (`migrate` service) |
 | `gpushop_app` | `USAGE` trên `public`; SELECT/INSERT/UPDATE/DELETE theo bảng (xem dưới); không `CREATE` trên schema | ứng dụng Tomcat |
-| `gpushop_reader` | `USAGE` trên `public`; chỉ `SELECT` bảng và sequence | DBeaver/psql kiểm tra, tuỳ chọn |
+| `gpushop_reader` | `USAGE` trên `public` (cấp bởi `01-roles.sh` hoặc psql superuser, không ở migration); chỉ `SELECT` bảng và sequence | DBeaver/psql kiểm tra, tuỳ chọn |
 
 Chi tiết `gpushop_app`:
 
@@ -91,7 +91,7 @@ Chi tiết `gpushop_app`:
 - Append-only: không `UPDATE`, không `DELETE` trên `stock_movements`, `order_status_history`, `login_attempts` (chỉ `INSERT`/`SELECT`). Job dọn `login_attempts` quá 30 ngày chạy phía ứng dụng/DB admin.
 - `payments`: `SELECT`/`INSERT` giữ nguyên; `UPDATE` chỉ được cột `status`, `provider_txn_id` (`REVOKE UPDATE ON payments` rồi `GRANT UPDATE (status, provider_txn_id)` ở V6); `amount`, `method`, `order_id`, `created_at` bất biến; không `DELETE` (V5).
 
-Role và mật khẩu tạo ở `db/init/01-roles.sh`, chỉ chạy khi volume Postgres còn trống. Volume cũ tạo role bằng lệnh `psql` trong `README.md`. Migration chỉ `GRANT`/`REVOKE` và luôn bọc guard `IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = ...)` vì `TestDatabase` chạy migration bằng superuser `postgres` không có `01-roles.sh` — thiếu guard sẽ làm `mvn verify` đỏ.
+Role, mật khẩu và quyền `USAGE` trên schema `public` của `gpushop_reader` được tạo ở `db/init/01-roles.sh` (chỉ chạy khi volume Postgres còn trống) hoặc bằng lệnh `psql` superuser trong `README.md` (volume cũ). `PUBLIC` mặc định đã có `USAGE` trên schema `public`, nên việc không cấp lại quyền này trong migration không ảnh hưởng quyền thực tế. `gpushop_migrator` không sở hữu schema `public` và không có grant option, nên migration không `GRANT USAGE` schema cho reader (câu đó chỉ là no-op kèm `WARNING 01007`). Migration chỉ `GRANT`/`REVOKE` quyền object và luôn bọc guard `IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = ...)` vì `TestDatabase` chạy migration bằng superuser `postgres` không có `01-roles.sh` — thiếu guard sẽ làm `mvn verify` đỏ.
 
 ## 4. Nguyên tắc tiền, trạng thái đơn và kho
 
@@ -134,7 +134,7 @@ stateDiagram-v2
 
 - `V1__baseline` → `V4__order_inventory`: nền, danh mục, người dùng/giỏ, đơn/kho/tiền.
 - `V5__serial_expiry_integrity` (PR #16): thêm `orders.expires_at` + index, `uq_movements_sale`, `ck_movements_sale_order`, đồng bộ `BIGINT` cho danh mục chip/hãng, `cart_items.added_at/updated_at`, siết quyền app/reader — **và** tạo `serial_units` do bản nháp v1.
-- `V6__align_v5_with_design` (PR này): xoá `serial_units` vì thiết kế chốt hoãn serial/bảo hành sang giai đoạn 3; thêm `ix_products_active_price`, `ix_users_role_active`; siết `UPDATE` cột `payments`; cấp `USAGE` schema cho `gpushop_reader`. V1–V5 giữ nguyên từng byte.
+- `V6__align_v5_with_design` (PR này): xoá `serial_units` vì thiết kế chốt hoãn serial/bảo hành sang giai đoạn 3; thêm `ix_products_active_price`, `ix_users_role_active`; siết `UPDATE` cột `payments` còn `status`, `provider_txn_id`. V1–V5 giữ nguyên từng byte.
 
 ## 6. Collation
 
